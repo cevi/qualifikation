@@ -4,8 +4,9 @@ FROM php:8.5.14-fpm-alpine
 
 WORKDIR /var/www/html/
 
-# Install Essentials and Packages
-RUN apk add --no-cache \
+# Install Essentials and Packages (apk upgrade pulls Alpine security fixes newer than the base image)
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
     zip unzip curl mysql-client mariadb-connector-c\
     icu-dev libzip-dev && \
     rm -rf /var/cache/apk/*
