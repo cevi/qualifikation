@@ -907,7 +907,6 @@ default_socket_timeout = 60
 ; For example:
 ;
 
-extension=pdo_mysql
 
 ;
 ; When the extension library to load is not located in the default extension
