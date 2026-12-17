@@ -1,5 +1,6 @@
 # custom image based on https://dev.to/jackmiras/laravel-with-php7-4-in-an-alpine-container-3jk6
-FROM php:8.5-fpm-alpine
+# Pinned to the 17 Dec 2026 security release (CVE-2026-151070, CVE-2026-128988, ...).
+FROM php:8.5.14-fpm-alpine
 
 WORKDIR /var/www/html/
 
