@@ -1,7 +1,9 @@
 #!/bin/sh
 
+# No `set -e`: the production env file has a line that sh cannot parse, and
+# that must not stop the database from starting.
 set -o allexport
-source $ENV_FILE_PATH
+. "$ENV_FILE_PATH"
 set +o allexport
 
 # Rename environment variables to match the ones used by the MySQL image
@@ -12,5 +14,6 @@ export MYSQL_PASSWORD=$DB_PASSWORD
 export MYSQL_ALLOW_EMPTY_PASSWORD=1
 export MYSQL_ROOT_HOST="%"
 
-# RUN entrypoint
-source ./entrypoint.sh mysqld
+# docker-entrypoint.sh starts mysqld only when executed; sourced, it just
+# defines its functions.
+exec docker-entrypoint.sh mysqld
