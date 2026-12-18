@@ -14,7 +14,6 @@ export MYSQL_PASSWORD=$DB_PASSWORD
 export MYSQL_ALLOW_EMPTY_PASSWORD=1
 export MYSQL_ROOT_HOST="%"
 
-# Hand over to the official entrypoint. It must be exec'd, not sourced: when
-# sourced, docker-entrypoint.sh of the official image only defines its
-# functions and never starts mysqld.
+# docker-entrypoint.sh starts mysqld only when executed; sourced, it just
+# defines its functions.
 exec docker-entrypoint.sh mysqld
